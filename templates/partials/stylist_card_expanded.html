@@ -1,0 +1,30 @@
+{# Expanded stylist card — replaces the collapsed card in place. #}
+<article class="stylist-card expanded" id="stylist-card-{{ stylist.id }}">
+  <div class="avatar large" style="--accent: {{ stylist.accent_color }}">
+    {{ stylist.name.split(' ')[0][0] }}{{ stylist.name.split(' ')[-1][0] }}
+  </div>
+  <h3>{{ stylist.name }}</h3>
+  <p class="title">{{ stylist.title }} · {{ stylist.years }} yrs</p>
+  <p class="specialty">{{ stylist.specialty }}</p>
+  <p class="bio">{{ stylist.bio }}</p>
+  <p class="muted small">
+    Services: {{ services | map(attribute='name') | join(', ') }}
+  </p>
+  <div class="card-actions">
+    <!-- "Show less" fetches the collapsed version back. Cheap symmetry. -->
+    <button
+      class="link"
+      hx-get="/stylists/{{ stylist.id }}/collapsed"
+      hx-target="#stylist-card-{{ stylist.id }}"
+      hx-swap="outerHTML">
+      Show less
+    </button>
+    <button
+      hx-get="/book/services?stylist_id={{ stylist.id }}"
+      hx-target="#booking-area"
+      hx-swap="innerHTML"
+      hx-on::after-request="document.getElementById('booking-area').scrollIntoView({behavior:'smooth'})">
+      Book with {{ stylist.name.split(' ')[0] }}
+    </button>
+  </div>
+</article>

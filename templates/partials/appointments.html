@@ -1,0 +1,43 @@
+{# Returned from GET /admin/appointments — swaps into #appointments. #}
+{% if not appointments %}
+  <p class="muted">No appointments on {{ date }}.</p>
+{% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Stylist</th>
+        <th>Service</th>
+        <th>Customer</th>
+        <th>Phone</th>
+        <th>Notes</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+        <tr>
+          <td>{{ appt.start_time }}–{{ appt.end_time }}</td>
+          <td>
+            <span class="dot" style="background:{{ appt.accent_color }}"></span>
+            {{ appt.stylist_name }}
+          </td>
+          <td>{{ appt.service_name }} <span class="muted small">{{ appt.duration_minutes }}m</span></td>
+          <td>{{ appt.customer_name }}</td>
+          <td>{{ appt.customer_phone }}</td>
+          <td>{{ appt.notes or "" }}</td>
+          <td>
+            <button
+              class="link danger"
+              hx-delete="/admin/appointments/{{ appt.id }}"
+              hx-confirm="Cancel this booking?"
+              hx-target="closest tr"
+              hx-swap="outerHTML swap:200ms">
+              Cancel
+            </button>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

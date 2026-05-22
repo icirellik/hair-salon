@@ -1,0 +1,28 @@
+{# Collapsed stylist card. Used on landing page and as the "Show less" target. #}
+<article class="stylist-card" id="stylist-card-{{ stylist.id }}">
+  <div class="avatar" style="--accent: {{ stylist.accent_color }}">
+    {{ stylist.name.split(' ')[0][0] }}{{ stylist.name.split(' ')[-1][0] }}
+  </div>
+  <h3>{{ stylist.name }}</h3>
+  <p class="title">{{ stylist.title }} · {{ stylist.years }} yrs</p>
+  <p class="specialty">{{ stylist.specialty }}</p>
+  <div class="card-actions">
+    <!-- Swap this whole card with an expanded version. Other cards are untouched. -->
+    <button
+      class="link"
+      hx-get="/stylists/{{ stylist.id }}"
+      hx-target="#stylist-card-{{ stylist.id }}"
+      hx-swap="outerHTML">
+      Read more
+    </button>
+    <!-- Send the service picker into #booking-area below the grid. -->
+    <button
+      hx-get="/book/services?stylist_id={{ stylist.id }}"
+      hx-target="#booking-area"
+      hx-swap="innerHTML"
+      hx-trigger="click"
+      hx-on::after-request="document.getElementById('booking-area').scrollIntoView({behavior:'smooth'})">
+      Book with {{ stylist.name.split(' ')[0] }}
+    </button>
+  </div>
+</article>

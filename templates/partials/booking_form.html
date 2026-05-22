@@ -1,0 +1,39 @@
+{# Returned from GET /book/form — swap #4. Also returned from POST /book on conflict. #}
+<form
+  class="card"
+  hx-post="/book"
+  hx-target="#booking-form"
+  hx-swap="innerHTML">
+  <h3>
+    Confirm {{ service.name }} with {{ stylist.name.split(' ')[0] }}
+  </h3>
+  <p class="muted">
+    {{ weekday_name(date) }} {{ date }} · {{ start }}–{{ end }}
+    ({{ service.duration_minutes }} min, {{ money(service.price_cents) }})
+  </p>
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <input type="hidden" name="stylist_id" value="{{ stylist.id }}" />
+  <input type="hidden" name="service_id" value="{{ service.id }}" />
+  <input type="hidden" name="date" value="{{ date }}" />
+  <input type="hidden" name="start" value="{{ start }}" />
+
+  <label>Name
+    <input name="customer_name" required value="{{ form.customer_name | default('') }}" />
+  </label>
+
+  <label>Phone
+    <input name="customer_phone" required value="{{ form.customer_phone | default('') }}" />
+  </label>
+
+  <label>Email <span class="muted small">(optional — we'll send a confirmation)</span>
+    <input type="email" name="customer_email" value="{{ form.customer_email | default('') }}" />
+  </label>
+
+  <label>Notes (optional)
+    <textarea name="notes" rows="2">{{ form.notes | default('') }}</textarea>
+  </label>
+
+  <button type="submit">Book it</button>
+</form>

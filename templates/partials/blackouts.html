@@ -1,0 +1,56 @@
+{# Returned from GET /admin/blackouts and POST /admin/blackouts. #}
+{# The whole #blackouts area re-renders on add, which is fine — it's small. #}
+<div class="blackouts-wrapper">
+  <!--
+    Adding a blackout: form posts, the server re-renders this whole fragment
+    with the new row in it (or with an error). hx-target back at #blackouts.
+  -->
+  <form
+    class="filter-row"
+    hx-post="/admin/blackouts"
+    hx-target="#blackouts"
+    hx-swap="innerHTML">
+    <label>Stylist
+      <select name="stylist_id" required>
+        {% for s in stylists %}
+          <option value="{{ s.id }}"
+            {% if form.stylist_id and form.stylist_id|int == s.id %}selected{% endif %}>
+            {{ s.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Date
+      <input type="date" name="date" required value="{{ form.date | default('') }}" />
+    </label>
+    <label>Reason
+      <input name="reason" placeholder="vacation, training…" value="{{ form.reason | default('') }}" />
+    </label>
+    <button type="submit">Add</button>
+  </form>
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  {% if not blackouts %}
+    <p class="muted">No time off scheduled.</p>
+  {% else %}
+    <ul class="blackouts-list">
+      {% for b in blackouts %}
+        <li>
+          <span class="dot" style="background:{{ b.accent_color }}"></span>
+          <strong>{{ b.stylist_name }}</strong>
+          off on <strong>{{ b.date }}</strong>
+          {% if b.reason %}<span class="muted">— {{ b.reason }}</span>{% endif %}
+          <button
+            class="link danger"
+            hx-delete="/admin/blackouts/{{ b.id }}"
+            hx-confirm="Remove this time-off?"
+            hx-target="closest li"
+            hx-swap="outerHTML swap:200ms">
+            Remove
+          </button>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

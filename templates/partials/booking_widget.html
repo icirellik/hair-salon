@@ -1,0 +1,38 @@
+{# Returned from GET /book/widget — swap #2. Contains date input + #slots + #booking-form. #}
+<section class="card">
+  <p class="breadcrumb">
+    <span class="dot" style="background:{{ stylist.accent_color }}"></span>
+    {{ stylist.name }} · {{ service.name }}
+    <span class="muted">({{ service.duration_minutes }} min · {{ money(service.price_cents) }})</span>
+  </p>
+
+  <label for="date">Pick a date</label>
+  <!--
+    The date input drives the slot fetch — swap #3.
+    `load` runs it once on mount so the user immediately sees the first
+    available day's times without clicking anything.
+  -->
+  <input
+    type="date"
+    id="date"
+    name="date"
+    value="{{ default_date }}"
+    min="{{ today }}"
+    hx-get="/slots"
+    hx-target="#slots"
+    hx-trigger="change, load"
+    hx-include="[name=stylist_id], [name=service_id]"
+    hx-indicator="#slot-spinner" />
+  <span id="slot-spinner" class="htmx-indicator">loading…</span>
+
+  <!--
+    Hidden inputs that hx-include picks up. They keep stylist_id and
+    service_id in the request without us having to hard-code them into
+    the hx-get URL.
+  -->
+  <input type="hidden" name="stylist_id" value="{{ stylist.id }}" />
+  <input type="hidden" name="service_id" value="{{ service.id }}" />
+
+  <div id="slots"></div>
+  <div id="booking-form"></div>
+</section>

@@ -1,0 +1,22 @@
+{# Returned from GET /book/services?stylist_id=... — swap #1 of the cascade. #}
+<section class="card">
+  <h3>What is {{ stylist.name.split(' ')[0] }} doing for you?</h3>
+  <div class="service-grid">
+    {% for service in services %}
+      <!-- Picking a service loads the date+slots widget — swap #2. -->
+      <button
+        class="service-tile"
+        hx-get="/book/widget?stylist_id={{ stylist.id }}&service_id={{ service.id }}"
+        hx-target="#booking-area"
+        hx-swap="innerHTML">
+        <span class="service-name">{{ service.name }}</span>
+        <span class="service-meta">
+          {{ service.duration_minutes }} min · {{ money(service.price_cents) }}
+        </span>
+        {% if service.description %}
+          <span class="service-desc">{{ service.description }}</span>
+        {% endif %}
+      </button>
+    {% endfor %}
+  </div>
+</section>

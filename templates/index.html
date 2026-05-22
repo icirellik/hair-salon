@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Book a haircut{% endblock %}
+{% block main %}
+  <h2>Meet the team</h2>
+  <p class="muted">Pick a stylist to see their services and available times.</p>
+
+  <div class="stylist-grid">
+    {% for stylist in stylists %}
+      {% include "partials/stylist_card.html" %}
+    {% endfor %}
+  </div>
+
+  <!--
+    Every cascading swap on this page lands somewhere in #booking-area.
+    Pick a stylist → service picker swaps in here.
+    Pick a service → date+slots widget swaps in.
+    Pick a slot    → booking form swaps in inside that widget.
+    Submit         → confirmation swaps in.
+    One URL, one DOM target, five distinct server responses.
+  -->
+  <div id="booking-area"></div>
+{% endblock %}

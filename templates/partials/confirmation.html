@@ -1,0 +1,28 @@
+{# Returned from POST /book on success — swap #5, the end of the cascade. #}
+<div class="card success">
+  <h3>You're booked!</h3>
+  <p>
+    <strong>{{ service.name }}</strong> with <strong>{{ stylist.name }}</strong>
+  </p>
+  <p>
+    {{ weekday_name(date) }} {{ date }} · {{ start }}–{{ end }}
+  </p>
+  <p>Total: <strong>{{ money(service.price_cents) }}</strong></p>
+  {% if customer_email %}
+    <p class="muted small">
+      A confirmation has been sent to <strong>{{ customer_email }}</strong>.
+      <em>(Demo: it's printed to the server console.)</em>
+    </p>
+  {% endif %}
+  <!--
+    "Book another" wipes the whole #booking-area so the user lands
+    back at the stylist grid. Cheap reset, no page reload.
+  -->
+  <button
+    type="button"
+    hx-get="/book/services?stylist_id={{ stylist.id }}"
+    hx-target="#booking-area"
+    hx-swap="innerHTML">
+    Book another with {{ stylist.name.split(' ')[0] }}
+  </button>
+</div>

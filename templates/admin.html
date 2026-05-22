@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block main %}
+  <div class="row">
+    <h2>Appointments</h2>
+    <form method="post" action="/admin/logout"><button class="link">Log out</button></form>
+  </div>
+
+  <!--
+    Both inputs live in the same <form>. Either one changing fires the
+    same hx-get — `hx-include="closest form"` packages both values into
+    the request so the server doesn't need to know which one moved.
+  -->
+  <form class="filter-row" onsubmit="return false">
+    <label>Date
+      <input
+        type="date"
+        name="date"
+        value="{{ today }}"
+        hx-get="/admin/appointments"
+        hx-target="#appointments"
+        hx-trigger="change, load"
+        hx-include="closest form" />
+    </label>
+
+    <label>Stylist
+      <select
+        name="stylist_id"
+        hx-get="/admin/appointments"
+        hx-target="#appointments"
+        hx-trigger="change"
+        hx-include="closest form">
+        <option value="">All stylists</option>
+        {% for s in stylists %}
+          <option value="{{ s.id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+
+  <div id="appointments"></div>
+
+  <hr />
+
+  <h2>Time off</h2>
+  <!--
+    The blackouts section is loaded lazily on page load via hx-trigger="load".
+    That means the admin page itself stays small and the data load is its
+    own request — handy if it ever grows expensive.
+  -->
+  <div
+    id="blackouts"
+    hx-get="/admin/blackouts"
+    hx-trigger="load"
+    hx-swap="innerHTML"></div>
+{% endblock %}

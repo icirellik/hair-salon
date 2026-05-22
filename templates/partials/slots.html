@@ -1,0 +1,21 @@
+{# Returned from GET /slots — swap #3 of the cascade. #}
+{% if closed_reason %}
+  <p class="muted">{{ closed_reason }} Try another date.</p>
+{% elif not windows %}
+  <p class="muted">No {{ service.duration_minutes }}-minute openings on {{ date }}. Try another day.</p>
+{% else %}
+  <p class="muted">{{ stylist.name.split(' ')[0] }}'s {{ service.duration_minutes }}-minute openings on {{ date }}:</p>
+  <div class="slot-grid">
+    {% for start in windows %}
+      <!-- Picking a window fetches the booking form — swap #4. -->
+      <button
+        type="button"
+        class="slot"
+        hx-get="/book/form?stylist_id={{ stylist.id }}&service_id={{ service.id }}&date={{ date }}&start={{ start }}"
+        hx-target="#booking-form"
+        hx-swap="innerHTML">
+        {{ start }}
+      </button>
+    {% endfor %}
+  </div>
+{% endif %}
